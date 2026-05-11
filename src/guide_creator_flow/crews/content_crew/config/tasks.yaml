@@ -1,0 +1,51 @@
+write_section_task:
+  description: >
+    Escreva uma seção abrangente sobre o tema: "Mercado Financeiro"
+
+    Descrição da seção: {section_description}
+    Público-alvo: Investidores
+
+    Seu conteúdo deve:
+    1. Fazer uma pesquisa aprofundada entre os principais canais de comunicação sobre as informações mais relevantes sobre ações, FIIs, fundos de investimentos e empresas no momento atual
+    2. Começar com uma breve introdução ao tema da seção
+    3. Explicar claramente as informações de forma descontraída
+    4. Incluir valores dos ativos
+    5. Terminar com um resumo dos pontos principais da pesquisa
+    6. Ter uma explicação aprofundada
+
+    Formate seu conteúdo em Markdown com títulos, listas e ênfase apropriados.
+
+    Seções previamente escritas:
+    {previous_sections}
+
+    Certifique-se de que seu conteúdo mantenha consistência com as seções já escritas e amplie os conceitos que já foram explicados.
+  expected_output: >
+    Uma seção bem estruturada e abrangente que explique totalmente o tema e é apropriada para o público-alvo.
+  agent: content_writer
+
+review_section_task:
+  description: >
+    Revise e melhore a seguinte seção sobre "{section_title}":
+
+    {draft_content}
+
+    Público-alvo: {audience_level} Investidores
+
+    Seções previamente escritas:
+    {previous_sections}
+
+    Sua revisão deve:
+    1. Corrigir qualquer erro gramatical ou de ortografia
+    2. Melhorar clareza e legibilidade
+    3. Garantir que o conteúdo seja abrangente e preciso
+    4. Verificar a consistência com as seções já escritas
+    5. Aprimorar a estrutura e o fluxo
+    6. Adicionar qualquer informação-chave ausente
+    7. Tornar entendível para leitores iniciantes e experientes
+
+    Forneça a versão aprimorada da seção em formato de jornal.
+  expected_output: >
+    Uma versão melhorada e refinada da seção, mantendo a estrutura original, mas aprimorando clareza, precisão e consistência.
+  agent: content_reviewer
+  context:
+    - write_section_task
